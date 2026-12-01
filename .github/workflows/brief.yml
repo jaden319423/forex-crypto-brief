@@ -1,0 +1,83 @@
+name: forex-crypto-brief
+
+on:
+  schedule:
+    # 北京时间周一至周五 06:30 = UTC 周日至周四 22:30（FX+CRYPTO 每日简报，周一自动为周末合刊）
+    - cron: '30 22 * * 0-4'
+    # 北京时间周五 07:00 = UTC 周四 23:00（FX+CRYPTO 每周总结）
+    - cron: '0 23 * * 4'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式'
+        type: choice
+        options: [daily, weekly]
+        default: daily
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install curl_cffi beautifulsoup4 requests
+
+      - name: Fetch FX sources
+        run: python fetch_forex.py
+
+      - name: Fetch CRYPTO sources
+        run: python fetch_news.py
+
+      - name: Generate briefs (daily or weekly)
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "0 23 * * 4" ]; then MODE=weekly; else MODE=daily; fi
+          fi
+          echo "run mode: $MODE"
+          python generate_forex.py --mode "$MODE"
+          python generate_brief.py --mode "$MODE"
+
+      - name: Rebuild index
+        run: python build_index.py
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "brief update $(TZ=Asia/Shanghai date +%F-%H%M)" || echo "no changes"
+          git push
+
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
