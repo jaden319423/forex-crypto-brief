@@ -49,7 +49,7 @@ def esc(s):
 
 
 def status_table_html():
-    """构建时读取两个抓取 JSON，静态生成页脚状态表。"""
+    """构建时读取两个抓取 JSON，静态生成页脚状态表（FX 与 CRYPTO 均聚合为一行）。"""
     rows = []
     fetched_at = ''
     fx = os.path.join(BASE, 'forex_news.json')
@@ -57,15 +57,28 @@ def status_table_html():
     try:
         d = json.load(open(fx, encoding='utf-8'))
         fetched_at = d.get('fetched_at', '')
+        # 按来源缩写聚合计数
+        agg = {}      # abbr -> count
+        failed = []   # 失败来源
+        probes = []   # WAF 探测型来源
+        n_urls = 0
         for s in d.get('sources', []):
+            n_urls += 1
+            abbr = s['source']
             if s.get('probe'):
-                st = '<span style="color:#b45309;font-weight:600;">◐ WAF 拦截 · 搜索通道</span>'
+                probes.append(abbr)
+            elif s.get('ok'):
+                agg[abbr] = agg.get(abbr, 0) + s.get('count', 0)
             else:
-                st = ('<span style="color:#137333;font-weight:600;">✓ 成功 %d 条</span>' % s['count']) if s.get('ok') \
-                    else '<span style="color:#b3261e;font-weight:600;">✗ 失败</span>'
-            err = '<br><span style="font-size:11px;color:#b3261e;">%s</span>' % esc(s.get('error', '')) if s.get('error') else ''
-            rows.append('<tr><td>%s</td><td><a href="%s" target="_blank">%s</a></td><td>%s</td><td>%s</td></tr>'
-                        % (esc(s['source']), esc(s['url']), esc(s['url']), st, err or '0'))
+                failed.append(abbr)
+        parts = ['%s %d条' % (k, v) for k, v in sorted(agg.items())]
+        if probes:
+            parts.append('%s WAF拦截·搜索通道' % '、'.join(sorted(set(probes))))
+        ok_txt = '✓ 成功 ' + ' · '.join(parts) if parts else '✗ 失败'
+        st = '<span style="color:#137333;font-weight:600;">%s</span>' % esc(ok_txt)
+        fails = '、'.join(sorted(set(failed)))
+        rows.append('<tr><td>FX ×%d 源</td><td>RSS×%d</td><td>%s</td><td>%s</td></tr>'
+                    % (n_urls, n_urls, st, esc(fails) if fails else '0'))
     except Exception as e:
         rows.append('<tr><td colspan="4">forex_news.json 读取失败: %s</td></tr>' % esc(str(e)))
     try:
@@ -272,7 +285,7 @@ def build(items):
 <footer>
   <div class="zone-title" style="text-align:left;">数据抓取状态（构建时快照）</div>
   <table class="src-table" style="margin-bottom:14px;">
-    <thead><tr><th>来源</th><th>URL</th><th>成功抓取</th><th>失败</th></tr></thead>
+    <thead><tr><th>来源</th><th>通道</th><th>成功抓取</th><th>失败</th></tr></thead>
     <tbody>
 __STATUS_ROWS__
     </tbody>
