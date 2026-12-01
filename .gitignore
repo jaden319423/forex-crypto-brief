@@ -1,0 +1,4 @@
+news_items.json
+forex_news.json
+__pycache__/
+*.agent-backup.txt
