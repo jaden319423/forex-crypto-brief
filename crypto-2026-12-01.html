@@ -26,8 +26,7 @@
   .summary{background:var(--accent-soft);border-left:3px solid var(--accent);
            padding:18px 20px;border-radius:0 6px 6px 0;margin-bottom:34px}
   .summary h2{margin:0 0 8px;font-size:15px;letter-spacing:.15em}
-  .summary p{margin:0 0 8px;font-size:14px}
-  .summary p:last-child{margin-bottom:0}
+  .summary p{margin:0;font-size:14px}
   section{margin-bottom:34px}
   section>h2{font-family:Georgia,"Noto Serif SC","SimSun",serif;font-size:18px;
     border-top:1px dashed var(--line);padding-top:18px;margin:0 0 16px}
@@ -46,464 +45,153 @@
 </style>
 </head>
 <body>
+<a href="https://jaden319423.github.io/forex-crypto-brief/" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:#1d4ed8;color:#fff;padding:7px 16px;border-radius:22px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3);opacity:.92;transition:opacity .15s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.92'">← 返回主页</a>
 <div class="wrap">
 
 <header>
   <div class="brand">币圈行业每日简报 <span>CRYPTO DAILY BRIEF</span></div>
   <h1>2026年12月1日（周二）· 每日总结</h1>
   <p class="meta">
-    覆盖窗口：<strong>11月30日 00:14 – 12月1日 12:14</strong>（北京时间，以抓取时间往前 36 小时）｜<strong>每日总结</strong><br>
-    来源：CoinDesk（20 条）· The Block（13 条）· Cointelegraph（20 条）· Decrypt（17 条）· DL News（10 条）· PANews（28 条）· 律动BlockBeats（12 条）· Odaily（28 条）· Foresight News（15 条）· 深潮TechFlow（28 条）<br>
-    合计 <strong>191 条</strong>（跨源去重后 <strong>约 55 条</strong>；十源本期全部抓取成功，无失败源）
+    覆盖窗口：<strong>11月30日 10:45 – 12月1日 09:30</strong>（北京时间，与上期周末合刊无缝衔接）｜<strong>每日总结</strong><br>
+    来源：CoinDesk（10 条，本期经 RSS 正常抓取）· The Block（10 条）· Cointelegraph（11 条）· Decrypt（8 条）· DL News（2 条）· PANews（16 条）· 律动BlockBeats（9 条）· Odaily（10 条）· Foresight News（16 条）· 深潮TechFlow（8 条）<br>
+    合计 <strong>100 人次</strong>（跨源去重后 <strong>45 条</strong>；十源本期全部抓取成功，无失败源）
   </p>
 </header>
 
-<div class="summary">
+<section class="summary">
   <h2>本期综述</h2>
-  <p><strong>① 比特币录得 2022 年 6 月以来最差月份。</strong>11 月 BTC 累计下跌近 25%，月末一度下探 59,000 美元，恐慌贪婪指数降至 12（极度恐慌）；美国现货比特币 ETF 单月净流出约 55 亿美元创历史纪录，Coinbase CEO 称"大概率已见底"，但期权交易者转向看跌。</p>
-  <p><strong>② Anthropic 格密码论文搅动全行业，结论是"比特币暂时安全"。</strong>多家媒体与密码学家交叉确认：新算法针对抗量子（格）密码问题，对 BTC/ETH 当前采用的 NIST 标准无现实威胁；CIRG 发布首份评估，Vitalik 与以太坊基金会研究员 Justin Drake 则主张加速淘汰椭圆曲线、转向哈希签名路线。</p>
-  <p><strong>③ 特朗普系加密资产集体承压，政治与监管风险升温。</strong>WLFI 周末腰斩、财库浮亏超 13 亿美元，Trump Media 以 4.5 亿美元比特币抵押贷款回购 8.835 亿美元票据；TD Cowen 预计民主党将在中期选举后调查 World Liberty，众议院民主党拟立法禁止总统与议员参与预测市场。</p>
-  <p><strong>④ 信用事件与安全事件并行。</strong>Sky 的 stUSDS 池因联合创始人 Rune 约 6,900 万美元借款陷入流动性紧张，Galaxy 牵头以约 1.03 亿美元买入 32 亿枚 SKY 解围；Cosmos Hub 因安全漏洞紧急停链、定于 19:00 重启；Mercado Bitcoin 遭 4,900 万美元黑客攻击后逐步恢复交易，Buda 因弱口令泄露 19 万客户数据。</p>
-  <p><strong>⑤ 监管与合规双向推进。</strong>美参议院委员会推进 CFTC 委员提名至最终表决，CFTC 批准 Backpack 运营衍生品交易所与清算所；法国参议院推进 2027 预算并提高对加密平台的罚则，乌克兰议会通过加密监管与征税法案，韩国 FIU 将修订未申报业务申报手册。</p>
+  <p>过去 24 小时主线有四——①<strong>"AI 攻破加密"恐慌链落地为官方结论</strong>：Anthropic 正式发布格密码学理论论文，称借未发布 Claude 发现针对 ML-KEM/ML-DSA 数学基础的量子拟多项式算法，但需"星系级算力"方构成威胁；专家小组 CIRG 初评背书，CZ、Adam Back 相继安抚，OpenAI 则内部告诫研究员勿碰密码学方向——情绪扰动大于实质威胁。②<strong>WLFI 崩塌进入"清算自救"阶段</strong>：两天内以存款抵扣削减超 $1.12 亿借款、战略储备钱包割肉卖 ETH 还贷，路透估算特朗普家族加密项目投资者累计亏损已超 $56 亿，民主党调查在途。③<strong>Sky stUSDS 流动性危机闭环</strong>：Galaxy 牵头 $1.03 亿收购 32.3 亿枚 SKY 完成结算，联创 Rune 偿还 $6,900 万债务、公开道歉并出售绝大部分代币退场。④<strong>行情寒冬确认月</strong>：BTC 11 月收跌近 25% 创 2022 年 6 月以来最差单月、恐慌指数 12、ETF 单月净流出 $58 亿创纪录，但 Coinbase CEO 判断"很可能已见底"；监管端 CFTC 提名推进至全院表决，FDIC 稳定币处置规则与预测市场"官员禁令"双线发酵。</p>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 01</span>监管与执法</h2>
+
+  <div class="item"><p><strong>美参议院委员会将两名 CFTC 委员提名送交全院表决。</strong>民主党提名人 Matthew Rowland 与共和党提名人 Nathan Anonick 获程序性一致通过，若确认将加入主席 Mike Selig——CFTC 是美国加密与预测市场的主要监管机构，人事到位直接影响后续执法口径。<a href="https://www.coindesk.com/policy/2026/11/30/u-s-senate-committee-advances-cftc-nominees-to-final-vote" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://www.theblock.co/news/regulation/2026-11-30-cftc-nominees-clear-senate-committee-prediction-markets-staffing-take-center-stage-448148" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://www.panewslab.com/zh/articles/01a22edb-284c-7530-9637-f6912cdb3862" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>FDIC 主席：稳定币发行银行若倒闭如何处置待国会明确，反对动用存款保险基金。</strong>Travis Hill 在众议院听证书面证词中点名 USD1（BitGo Bank &amp; Trust 发行）与 USDtb（Anchorage Digital Bank 发行）等由无保险国民银行发行的稳定币，称 GENIUS 法案第 11(g) 条对处置流程与费用承担语焉不详——<strong>反诈观察</strong>：USD1 正是 WLFI 生态稳定币，处置框架模糊意味着一旦发行方出险，用户资金回收路径缺乏制度保障。<a href="https://www.theblockbeats.info/flash/380131" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22f1f-e9b4-733f-a06f-144fbca9f7f0" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540670" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>加州总检察长称预测市场为"非法体育博彩平台"，构成"公共卫生危机"。</strong>Rob Bonta 谴责预测市场以激进手段诱导年轻用户沉迷——美国州级对预测市场的打压从 CFTC 指令扩展到检察口径。<a href="https://www.odaily.news/zh-CN/newsflash/540661" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>众院民主党议员拟提案禁止总统、议员、大法官参与预测市场下注。</strong>法案覆盖联邦公职候选人及高管亲属代理账户，背景是有白宫工作人员与军方官员利用机密信息在 Kalshi 获利——与上期 Kalshi 暂停"特朗普讲话"合约事件同线。<a href="https://decrypt.co/384257/house-democrats-plan-bill-to-ban-president-lawmakers-and-justices-from-prediction-markets" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://www.panewslab.com/zh/articles/01a22ef6-ec36-720a-8814-369c6f3f47c4" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>乌克兰议会通过加密资产监管与征税法案。</strong>乌克兰正式为加密资产确立监管与税收框架——战时经济向加密税收化要财政的又一节点。<a href="https://www.dlnews.com/articles/regulation/ukraines-parliament-approves-bill-to-regulate-and-tax-crypto-assets/" target="_blank" rel="noopener">原文</a> · DL 11/30</p></div>
+
+  <div class="item"><p><strong>RUSI：政府在加密犯罪应对上滞后，恐"成为威胁的一部分"。</strong>皇家联合研究所指出各国监管与执法能力跟不上加密犯罪演化——<strong>反诈观察</strong>：对受害者的现实含义是跨境追索窗口极短，事前识别远比事后报案有效。<a href="https://decrypt.co/384239/lagging-governments-risk-becoming-part-of-the-threat-on-crypto-crime-rusi" target="_blank" rel="noopener">原文</a> · DT 11/30</p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 02</span>市场与行情</h2>
+
+  <div class="item"><p><strong>BTC 11 月收跌近 25%，创 2022 年 6 月以来最差单月；隔夜 V 反重回 $59k–60k 一线。</strong>11 月最后一个交易日 BTC 一度跌破 $58,000 后回升至 $59,800 附近，月线确认史上最差 11 月之一（CT 口径为 2018 年以来最差 11 月）；ZEC 逆势大涨 11.5% 突破 $840。<a href="https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://decrypt.co/384267/bitcoin-worst-month-since-june-2022-price-crashes" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://cointelegraph.com/markets/worst-november-three-things-know-bitcoin-this-week" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://www.theblockbeats.info/flash/380124" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://foresightnews.pro/news/detail/118876" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>加密恐慌贪婪指数降至 12，维持"极度恐慌"。</strong>Alternative.me 数据显示指数从前一日 19 回落至 12——情绪未随隔夜反弹修复。<a href="https://foresightnews.pro/news/detail/118877" target="_blank" rel="noopener">原文</a> · FN 12/1</p></div>
+
+  <div class="item"><p><strong>Strategy 上周增持 1,195 枚 BTC（均价 $59,842），同时面临 MSCI 指数剔除或放大抛压。</strong>8-K 文件显示其累计持仓达 852,500 枚、总成本约 $643 亿（均价 $75,424），当前深度浮亏；CoinDesk 提示被剔出 MSCI 或对币价形成额外压力。<a href="https://cointelegraph.com/news/strategy-buy-1195-bitcoin-msci-index-removal" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://www.theblock.co/news/business/2026-11-30-michael-saylor-strategy-buys-more-bitcoin-holdings-remain-underwater-447662" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://foresightnews.pro/news/detail/118857" target="_blank" rel="noopener">原文</a> · FN 11/30 ｜ <a href="https://www.coindesk.com/daybook-us/2026/11/30/strategy-s-msci-index-exit-may-weigh-on-bitcoin-s-price" target="_blank" rel="noopener">原文</a> · CD 11/30</p></div>
+
+  <div class="item"><p><strong>BitMine 上周增持 7,640 枚 ETH，距 5% 持仓目标差约 2 万枚，当前浮亏约 $102 亿（约 50.5%）。</strong>总持仓 609.3 万枚 ETH（占供应量 4.98%）；Tom Lee 称 AI 对加密的威胁反而可能加速区块链转型——财约公司"越跌越买"与深度浮亏并存。<a href="https://www.theblock.co/news/business/2026-11-30-bitmine-adds-7640-eth-tom-lee-warns-ai-threats-speed-blockchain-shift-448095" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://foresightnews.pro/news/detail/118866" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>Coinbase CEO：比特币"很可能"已经见底。</strong>在 BTC 创 2022 年以来最差单月之际，Brian Armstrong 给出底部判断——与链上交易所流入放大的谨慎信号形成对照，属头部平台高管的本轮首个明确"见底论"。<a href="https://decrypt.co/384242/coinbase-ceo-says-bitcoin-has-probably-bottomed-as-it-heads-for-worst-month-since-2022" target="_blank" rel="noopener">原文</a> · DT 11/30</p></div>
+
+  <div class="item"><p><strong>矿业与 AI 概念股逆势上涨，与比特币跌破 $60k 形成背离。</strong>加密矿股随 AI 叙事反弹，BTC 反弹力度明显跑输同期股市——资金偏好从币价向"算力外壳"迁移的又一信号。<a href="https://www.theblock.co/news/markets/2026-11-30-mining-ai-stocks-surge-bitcoin-trades-below-60000-448135" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://cointelegraph.com/markets/bitcoin-misses-tech-rally-anthropic-reclaims-100" target="_blank" rel="noopener">原文</a> · CT 11/30</p></div>
+
+  <div class="item"><p><strong>贝莱德 ETF 地址向 Coinbase Prime 转入约 $3.82 亿 BTC 与 ETH。</strong>Lookonchain 监测：5,477 枚 BTC（$3.25 亿）+ 3.44 万枚 ETH（$5,686 万）——机构托管动作延续"失血"方向。<a href="https://foresightnews.pro/news/detail/118855" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>XRP Ledger 代币化基金市场年增 10 倍，信贷基金主导。</strong>熊市中 RWA 赛道逆势扩张的最新数据点。<a href="https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds" target="_blank" rel="noopener">原文</a> · CT 11/30</p></div>
+
+  <div class="item"><p><strong>观察（深度）：BTC ETF 单月净流出 $58 亿创纪录，"华尔街还在疯狂抛售"。</strong>Foresight/SoSo Value 复盘：下一阶段行情能否摆脱震荡，关键取决于 ETF 资金流是否真正转正——与上期 $55 亿口径互为印证，机构端失血仍是最大压制变量。<a href="https://foresightnews.pro/article/detail/102022" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 03</span>公司与融资</h2>
+
+  <div class="item"><p><strong>币安今日正式上线超 1,000 只港股及 ETF 代币化交易，并新增腾讯、MiniMax、智谱 bStocks 交易对。</strong>12/1 13:00 上线 TENCENTB、MINIMAXB、ZHIPUB 现货对，用户可 1:1 将持股代币化——"加密所券商化"从预告进入落地日，RWA 叙事最激进的产品化尝试。<a href="https://cointelegraph.com/news/binance-launch-1000-hong-kong-tokenized-stocks-etfs" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://www.techflowpost.com/newsletter/147484/binance-launches-hk-stock-trading-and-tokenized-securities" target="_blank" rel="noopener">原文</a> · TF 12/1 ｜ <a href="https://foresightnews.pro/news/detail/118861" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>特朗普媒体集团以约 $4.5 亿比特币抵押融资偿清全部 $8.835 亿可转债。</strong>公司现持约 15,649 枚 BTC，临时 CEO 称将积极把未抵押 BTC 变现为运营资金——特朗普系公司"用币还债"与 WLFI"卖币还债"同步进行。<a href="https://www.theblock.co/news/business/2026-11-30-trump-media-clears-883-5-million-debt-with-bitcoin-backed-loan-as-wlfi-and-trump-tokens-slide-448153" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://www.theblockbeats.info/flash/380117" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://foresightnews.pro/news/detail/118878" target="_blank" rel="noopener">原文</a> · FN 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22ef0-2db6-720f-8d3a-f87c6dd63f07" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>Galaxy 牵头 $1.03 亿收购 32.3 亿枚 SKY 已完成结算；Sky 联创 Rune 偿还 $6,900 万债务并道歉退场。</strong>SKY 锁仓至 2027/8/31，约 $6,940 万用于偿还 stUSDS 池最大借款仓位；Rune 承认"通过杠杆为相关投资提供资金是最大错误"，已出售绝大部分代币（买家即 Galaxy），将减少生态日常参与——本轮 DeFi 流动性危机的责任人闭环样本。<a href="https://www.coindesk.com/business/2026/11/30/galaxy-digital-leads-usd103-million-deal-to-help-unfreeze-sky-s-stusds-lending-pool" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://www.theblock.co/news/defi/2026-11-30-galaxy-led-investors-agree-buy-103-million-sky-replenish-stusds-pool-448105" target="_blank" rel="noopener">原文</a> · TB 11/30 ｜ <a href="https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://foresightnews.pro/news/detail/118868" target="_blank" rel="noopener">原文</a> · FN 11/30 ｜ <a href="https://foresightnews.pro/news/detail/118880" target="_blank" rel="noopener">原文</a> · FN 12/1 ｜ <a href="https://www.theblockbeats.info/flash/380116" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540645" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>Core Scientific 获 $11.25 亿信贷，用于 AI 数据中心扩张。</strong>矿企向 AI 算力转型的融资样本。<a href="https://cointelegraph.com/news/core-scientific-secures-1125b-credit-ai-data-center" target="_blank" rel="noopener">原文</a> · CT 11/30</p></div>
+
+  <div class="item"><p><strong>SpaceX 与 Tesla 合并谈判接近达成，合并体将承接约 $18 亿比特币持仓。</strong>若落地，将成为美股上市公司中规模可观的 BTC 持仓主体。<a href="https://decrypt.co/384262/spacex-tesla-merger-getting-closer-1-8-billion-bitcoin-pile" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://www.techflowpost.com/article/35809/spacetx-tesla-merger-talks-south-korea-crypto-tax-deferred-2-years" target="_blank" rel="noopener">原文</a> · TF 12/1</p></div>
+
+  <div class="item"><p><strong>汇丰 RedCoin 稳定币上线首月用户破 10 万。</strong>银行系稳定币的落地进度样本——与传统"币圈稳定币"赛道形成对照。<a href="https://www.dlnews.com/articles/markets/hsbc-redcoin-stablecoin-surpasses-100000-users-in-first-month/" target="_blank" rel="noopener">原文</a> · DL 11/30</p></div>
+
+  <div class="item"><p><strong>DeFi Development 连续 12 周增持 SOL，新增 4,308 枚。</strong>SOL 财约公司维持周频买入了 12 周——财约化模式的坚持样本。<a href="https://www.theblock.co/news/markets/2026-11-30-defi-development-sol-treasury-12-weeks-chad-448106" target="_blank" rel="noopener">原文</a> · TB 11/30</p></div>
+
+  <div class="item"><p><strong>莫斯科交易所与 SPB 交易所今日启动现货加密货币交易。</strong>首批上线 BTC、ETH、USDT，经经纪商分阶段开放——俄罗斯加密交易"场内化"的标志性一步。<a href="https://www.panewslab.com/zh/articles/01a22f1b-1e47-76a0-a325-1aa376f4bcc1" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540671" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>币安应急基金已无比特币——9 个月前购入的 15,000 枚 BTC 已全部处置。</strong>SAFU 应急基金构成变化，反映交易所风险储备的资产管理转向。<a href="https://www.coindesk.com/markets/2026/11/30/binance-s-emergency-fund-is-out-of-bitcoin-nine-months-after-buying-15-000-btc" target="_blank" rel="noopener">原文</a> · CD 11/30</p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 04</span>安全·黑客·风险事件</h2>
+
+  <div class="item"><p><strong>WLFI 两天内以"存款抵扣"削减超 $1.12 亿 USD1 借款，普通存款人却仍无法提现。</strong>World Liberty 在 Dolomite 池中兼具存借双重身份，周六池子提现额度耗尽后用自身 $6,040 万存款直接冲抵欠款、未实际转入任何新资金——<strong>反诈观察</strong>：发行方/关联方在流动性危机中"优先自救"的结构性风险，是用户资金被挤兑优先级碾压的教科书案例；其顾问同时是 Dolomite 联创，关联结构值得记录。<a href="https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://www.theblockbeats.info/flash/380128" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22f0c-e6fd-7494-af9f-ab0ee9d9c546" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540665" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>WLFI 战略储备钱包卖出 5,725 枚 ETH（$936 万）偿还 Dolomite 借款。</strong>该钱包借款基本还清，另有一地址抵押 49.9 亿枚 WLFI（$6,330 万）借出 $1,000 万 USD1 待处理——"半价抛 ETH 还债"的去杠杆路径延续上期口径。<a href="https://www.theblockbeats.info/flash/380132" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22f1d-28ad-7747-ab12-355936eacc2d" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://foresightnews.pro/news/detail/118881" target="_blank" rel="noopener">原文</a> · FN 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540674" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>路透估算：特朗普家族加密项目投资者累计亏损已超 $56 亿，家族收入超 $20 亿。</strong>WLFI 现价约 $0.013、较 2025 年 9 月发行价跌约 97%，仅 WLFI 投资者亏损即约 $18.4 亿——<strong>反诈观察</strong>："政治光环 + 名人背书"叙事项目的系统性亏损样本，与杀猪盘中"权威包装"话术同构，可作为面向受害者的定量说明材料。<a href="https://www.theblockbeats.info/flash/380134" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540680" target="_blank" rel="noopener">原文</a> · OD 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22f25-ed48-76c9-8542-75a8a799ad9d" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>TD Cowen：民主党明年 1 月掌控国会后将调查 World Liberty Financial。</strong>研究机构预计调查将聚焦特朗普家族商业往来，中期选举失利强化了政治风险定价——WLFI 的"政策红利"正反转为"政策负债"。<a href="https://www.theblock.co/news/business/2026-11-30-td-cowen-democrats-investigate-world-liberty-financial-wlfi-clarity-act-448119" target="_blank" rel="noopener">原文</a> · TB 11/30</p></div>
+
+  <div class="item"><p><strong>USD1 二级市场短暂脱锚后恢复，Gate 客户代币返还进度存疑；CT 同时审视 WLFI 在 Dolomite 的关联借贷。</strong>发行方声明储备 1:1 且未受影响，但脱锚窗口内交易平台用户的处置流程仍不透明——<strong>反诈观察</strong>：稳定币"恢复锚定"不等于用户损失已被完整补偿，持有平台侧敞口的用户应核对自身仓位。<a href="https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://cointelegraph.com/news/wlfi-crash-world-liberty-lending-dolomite" target="_blank" rel="noopener">原文</a> · CT 11/30</p></div>
+
+  <div class="item"><p><strong>Liquid Network 白帽黑客经 Wasabi CoinJoin 洗走 578.5 枚 BTC（$3,410 万），另有 3,562 枚 BTC（$2.11 亿）撤出转入 Bitfinex。</strong>TVL 仅剩 1,149 枚 BTC——上期已追踪的 9 月攻击赃款处置进入洗钱与变现阶段。<strong>反诈观察</strong>：混币器（CoinJoin）+ 主流交易所通道是赃款外流的标准两段式路径，链上追踪窗口正在关闭。<a href="https://www.odaily.news/zh-CN/newsflash/540685" target="_blank" rel="noopener">原文</a> · OD 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22f34-cafc-732a-b1a0-fb2c844d3de9" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>Cosmos Hub 验证者主动暂停出块，修补尚未被利用的安全漏洞。</strong>Gemini 同步暂停 ATOM 充提，待 67% 投票权验证者应用补丁后恢复——不到三个月内第二次预防性停链。<a href="https://cointelegraph.com/news/cosmos-hub-validators-halt-blockchain-to-patch-security-flaw" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://foresightnews.pro/news/detail/118879" target="_blank" rel="noopener">原文</a> · FN 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22efe-939c-719d-bcab-839f59140208" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>Mercado Bitcoin 遭 $4,900 万黑客攻击后逐步恢复交易服务。</strong>巴西最大加密平台的安全事件进入恢复期。<a href="https://cointelegraph.com/news/mercado-bitcoin-restores-trading-services-49m-hack" target="_blank" rel="noopener">原文</a> · CT 11/30</p></div>
+
+  <div class="item"><p><strong>XRP Cafe 披露损失 1.94 万枚 XRP，33 次创作者收益发放失败。</strong>XRP Ledger 生态 NFT 平台钱包 11/27–28 遭入侵，用户自托管资产未受影响，市场交易已恢复、发行平台待审计后重开。<a href="https://www.panewslab.com/zh/articles/01a22f17-c4b3-7190-a859-4a9318c0d578" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 05</span>技术与观察</h2>
+
+  <div class="item"><p><strong>Anthropic 正式发布格密码学理论论文：借未发布 Claude 发现针对后量子标准数学基础的量子拟多项式算法，但"对现行系统无实际影响"。</strong>该算法涉及 Ring-LWE/Module-LWE（ML-KEM 与 ML-DSA 的数学基础），仅在"星系级算力"的超大密钥尺寸下才具优势；密码学专家小组 CIRG 初评支持该结论，建议继续推进后量子迁移并采用混合加密方案。<a href="https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences" target="_blank" rel="noopener">原文</a> · CD 11/30 ｜ <a href="https://www.theblockbeats.info/flash/380118" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540646" target="_blank" rel="noopener">原文</a> · OD 12/1 ｜ <a href="https://www.panewslab.com/zh/articles/01a22ee0-e5fc-7215-b564-47c411c13410" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://cointelegraph.com/news/anthropic-plans-announcement-post-quantum-encryption-security-reuters" target="_blank" rel="noopener">原文</a> · CT 11/30 ｜ <a href="https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079" target="_blank" rel="noopener">原文</a> · TB 11/30</p></div>
+
+  <div class="item"><p><strong>CZ 与 Adam Back 相继回应：比特币不受影响。</strong>CZ 转述称结果"对当今安全系统没有实际影响"；Blockstream CEO Adam Back 指出比特币不使用 NIST 格密码 ML-DSA，其抗量子签名提案基于更保守的哈希方案（SLH-DSA/SHRINCS）——行业头部对恐慌的定向降温。<a href="https://www.panewslab.com/zh/articles/01a22f2e-a175-7472-8a47-0b7bd324fd12" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://www.theblockbeats.info/flash/380126" target="_blank" rel="noopener">原文</a> · BB 12/1 ｜ <a href="https://foresightnews.pro/news/detail/118882" target="_blank" rel="noopener">原文</a> · FN 12/1</p></div>
+
+  <div class="item"><p><strong>OpenAI 告诫研究人员规避可能破坏密码学的数学研究。</strong>首席研究官 Mark Chen 提醒"谨慎行事"，称此类突破可能"让整个互联网陷入瘫痪"——头部 AI 实验室开始对密码学方向做内部防火墙。<a href="https://www.panewslab.com/zh/articles/01a22ee1-52d1-779d-b810-12f28b1b9f5a" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>比特币抗量子签名提案推进，LayerZero 布局第二条后量子路径。</strong>研究团队提出在保留钱包功能前提下的量子抗性签名方案；LayerZero 同步开发基于哈希的 prover 作为第二后量子路径——工程界的"未雨绸缪"与恐慌叙事形成分工。<a href="https://decrypt.co/384286/bitcoin-researchers-propose-quantum-resistant-signatures" target="_blank" rel="noopener">原文</a> · DT 11/30 ｜ <a href="https://www.theblock.co/news/ecosystems/2026-11-30-layerzero-second-post-quantum-path-447648" target="_blank" rel="noopener">原文</a> · TB 11/30</p></div>
+
+  <div class="item"><p><strong>Solana 存储成本削减计划或提前上线，账户成本将降 49.3%。</strong>SIMD-0437 分步下调租金，最终目标降约 90%，标准 SPL 账户免租金押金将从约 $0.16 降至约 $0.016。<a href="https://www.panewslab.com/zh/articles/01a22f13-8dd2-7021-865e-c4499ea39ecd" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://www.odaily.news/zh-CN/newsflash/540668" target="_blank" rel="noopener">原文</a> · OD 12/1</p></div>
+
+  <div class="item"><p><strong>以太坊主网周收入约 $151 万，较 4 周前下降 88%。</strong>growthepie 数据——链上活动萎缩的量化确认，与财约公司逆势增持形成反差。<a href="https://foresightnews.pro/news/detail/118852" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>Robinhood 拟 2027 年 1 月推出美股周末交易，Bruce Markets 12/9 先行测试。</strong>与传统券商"全天候化"同步，币安等加密平台的代币化股票供给也在扩容——两条产品线正在争夺同一批 7×24 交易需求。<a href="https://www.panewslab.com/zh/articles/01a22ef3-e753-77e7-9791-e61048bd98b1" target="_blank" rel="noopener">原文</a> · PA 12/1 ｜ <a href="https://foresightnews.pro/article/detail/102028" target="_blank" rel="noopener">原文</a> · FN 12/1</p></div>
+
+  <div class="item"><p><strong>观察（深潮合辑）：AI 泡沫与密码学恐慌下的行业叙事复盘。</strong>①AI 泡沫降温，比特币还会跌多深（流动性失血与算力债务雷区复盘）；②"Anthropic 破解加密"从 MIT 研讨会烧向币圈的恐慌链；③比特币已被"宣判死亡"517 次——恐慌换了主角、价格还在延续；④Hyperliquid 的真正生意：用交易吸引存款、靠资金沉淀赚钱；⑤Visa 重构 AI Agent 支付：银行卡验身份、稳定币管结算。<a href="https://www.techflowpost.com/article/35792/ai-bubble-cools-how-deep-will-bitcoin-drop" target="_blank" rel="noopener">原文①</a> · TF 11/30 ｜ <a href="https://www.techflowpost.com/article/35788/anthropic-cracks-encryption-algorithm-mit-seminar-crypto-panic" target="_blank" rel="noopener">原文②</a> · TF 11/30 ｜ <a href="https://www.techflowpost.com/article/35795/bitcoin-declared-dead-517-times-before-ai-breaks-crypto" target="_blank" rel="noopener">原文③</a> · TF 11/30 ｜ <a href="https://www.techflowpost.com/article/35789/hyperliquid-real-business-attract-deposits-fund-float-profit" target="_blank" rel="noopener">原文④</a> · TF 11/30 ｜ <a href="https://www.techflowpost.com/article/35787/visa-restructures-ai-agent-payment-system-bank-card-identity-stablecoin-settlement" target="_blank" rel="noopener">原文⑤</a> · TF 11/30</p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 06</span>区域动态 · 日本与亚洲</h2>
+
+  <div class="item"><p><strong>马来西亚首只现货比特币 ETF 上线，为零售提供伊斯兰教法合规渠道。</strong>东南亚零售合规入场的又一条通道。<a href="https://www.coindesk.com/business/2026/11/30/malaysia-s-first-spot-bitcoin-etf-gives-retail-investors-a-shariah-compliant-way-to-buy-in" target="_blank" rel="noopener">原文</a> · CD 11/30</p></div>
+
+  <div class="item"><p><strong>韩国：加密货币征税延期两年方案通过；Foresight 刊文解读《数字资产产业创新与用户保护法》提案要点。</strong>韩国数字资产监管第二阶段立法推进中，支付、托管与用户保护为要点。<a href="https://www.techflowpost.com/article/35809/spacetx-tesla-merger-talks-south-korea-crypto-tax-deferred-2-years" target="_blank" rel="noopener">原文</a> · TF 12/1 ｜ <a href="https://foresightnews.pro/article/detail/102018" target="_blank" rel="noopener">原文</a> · FN 11/30</p></div>
+
+  <div class="item"><p><strong>日本：窗口内零新增。</strong><span class="note">持续观察项：①日本央行"稳定币需储备规则以维护货币单一性"口径的后续落地（上期 11/27 条目）；②ASEAN+3 数字支付与加密监管工作组的进展；③面向日本居民的无牌跨境展业平台动向——WLFI/USD1 类"光环项目"在日本社交渠道的引流情况值得纳入下一期核查。</span></p></div>
+</section>
+
+<section>
+  <h2><span class="no">SECTION 07</span>展望与日历</h2>
+
+  <div class="item"><p><strong>本周关键变量：11 月非农 + Strategy MSCI 剔除生效 + 纳斯达克延长交易时段。</strong>非农是美联储 12 月议息前最后一个重要数据；Strategy 被剔出 MSCI 的被动卖压与指数资金流向为币价最大边际变量。<a href="https://www.coindesk.com/markets/2026/11/30/u-s-jobs-strategy-exits-msci-nasdaq-extends-hours-crypto-week-ahead" target="_blank" rel="noopener">原文</a> · CD 11/30</p></div>
+
+  <div class="item"><p><strong>LayerZero ATLAS 推迟至北京时间 12/3 07:00 上线。</strong>官方称延后 48 小时以便交易场所与做市商扩容。<a href="https://www.panewslab.com/zh/articles/01a22ed4-5abc-71bf-90f1-098c39450ba7" target="_blank" rel="noopener">原文</a> · PA 12/1</p></div>
+
+  <div class="item"><p><strong>持续观察项。</strong><span class="note">①BTW 12/2 解锁（约 $1.36 亿）、GRAM/SUI/HYPE 本周解锁（上期日历延续）；②12/15–16 以太坊 Glamsterdam Hoodi 测试网激活；③BTC ETF 资金流能否转正——"熊市见底论"的第一组验证数据；④WLFI 去杠杆进度（0x44a6 地址 $1,000 万 USD1 借款待偿）。</span></p></div>
+</section>
+
+<footer>
+  <p class="nav"><a href="index.html">← 返回归档索引</a></p>
+  <p>来源缩写：CD=CoinDesk · TB=The Block · CT=Cointelegraph · DT=Decrypt · DL=DL News · PA=PANews · BB=律动BlockBeats · OD=Odaily星球日报 · FN=Foresight News · TF=深潮TechFlow</p>
+  <p>生成时间：2026-12-01 09:45（北京时间）｜每期只收录带原文链接的可核实新闻；跨源同题新闻合并为一条并并列标注；本期与上期（11/30 周末合刊）窗口无缝衔接，已对上期收录条目做标题去重。</p>
+  <p>本简报每日 09:00（北京时间）自动抓取生成，仅供内部信息参考，不构成投资建议。</p>
+</footer>
+
 </div>
-
-<section>
-  <h2><span class="no">01</span>监管与执法</h2>
-
-  <div class="item">
-    <p><strong>美参议院委员会将 CFTC 委员提名推进至最终表决</strong>美国参议院相关委员会通过 CFTC 委员提名，进入全院最终投票阶段，预测市场管辖与机构人员配置成为听证焦点。
-    <a href="https://www.coindesk.com/policy/2026/11/30/u-s-senate-committee-advances-cftc-nominees-to-final-vote" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblock.co/news/regulation/2026-11-30-cftc-nominees-clear-senate-committee-prediction-markets-staffing-take-center-stage-448148" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / TB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>CFTC 批准 Backpack 运营衍生品交易所与清算所</strong>Backpack 同时获得衍生品交易与清算资质，成为少数持双牌照的加密原生机构。
-    <a href="https://www.dlnews.com/articles/regulation/cftc-approves-backpack-to-run-derivatives-exchange-and-clearinghouse/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>CFTC 要求 Kalshi 暂停部分特朗普演讲类合约</strong>监管方叫停与特朗普演讲挂钩的特定事件合约，预测市场产品边界再受检验。
-    <a href="https://www.dlnews.com/articles/regulation/cftc-orders-kalshi-to-pause-certain-trump-speech-contracts/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>众议院民主党拟立法禁止总统、议员与法官参与预测市场</strong>草案拟禁止总统、国会议员及最高法院大法官交易预测市场合约，直指利益冲突。
-    <a href="https://decrypt.co/384257/house-democrats-plan-bill-to-ban-president-lawmakers-and-justices-from-prediction-markets" target="_blank" rel="noopener">原文</a>
-    <span class="src">DT · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>法国参议院推进 2027 预算，拟提高对加密平台罚则</strong>法国参议院通过 2027 年预算首读，其中包含对加密服务商的更高罚款条款。
-    <a href="https://cointelegraph.com/news/french-senate-approves-first-2027-budget-penalties-crypto-platforms" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>乌克兰议会通过加密资产监管与征税法案</strong>法案确立加密资产的合法地位与税务处理框架，为战时经济中的加密活动提供合规路径。
-    <a href="https://www.dlnews.com/articles/regulation/ukraines-parliament-approves-bill-to-regulate-and-tax-crypto-assets/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>韩国 FIU 将修订虚拟资产申报手册，盯防新型未申报业务</strong>韩国金融情报机构拟更新申报指引，重点覆盖此前未纳入申报的新型加密业务形态。
-    <a href="https://www.panewslab.com/zh/articles/01a22fa6-a238-7513-a5cd-36e80b7e08bc" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>美 FDIC 主席呼吁国会明确稳定币发行银行倒闭处置规则</strong>FDIC 主席主张为稳定币发行主体的破产处置单独立规，并明确反对动用存款保险基金兜底。
-    <a href="https://www.panewslab.com/zh/articles/01a22f1f-e9b4-733f-a06f-144fbca9f7f0" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>币安获 65 亿美元冻结令追索被盗加密资产</strong>币安取得针对被盗资金的 65 亿美元规模冻结令，用于配合执法追索。
-    <a href="https://www.dlnews.com/articles/regulation/binance-obtains-usd65-billion-freezing-order-for-stolen-crypto/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-    <p class="note">反诈观察：大额冻结令是跨境追赃的关键抓手，但受害者仍需警惕"付费解冻""代追回"类二次诈骗话术，正规追索不会要求先付手续费。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>拉脱维亚 FIU：俄罗斯加密转向说明制裁有效，规避网络正在演化</strong>拉脱维亚金融情报机构指出，俄方转向加密资产恰恰反映制裁生效，但规避网络的手法持续升级。
-    <a href="https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>RUSI：监管落后的政府可能成为加密犯罪的"威胁一部分"</strong>英国智库 RUSI 警告，执法与监管能力滞后的司法辖区正被犯罪网络当作套利空间。
-    <a href="https://decrypt.co/384239/lagging-governments-risk-becoming-part-of-the-threat-on-crypto-crime-rusi" target="_blank" rel="noopener">原文</a>
-    <span class="src">DT · 11-30</span></p>
-    <p class="note">反诈观察：跨境执法落差是无牌平台与假交易所长期存活的土壤，投资者应优先核验平台注册地与牌照真伪。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>预测市场诉讼推进需时间：State of Crypto</strong>专栏梳理预测市场相关的法院程序节奏，提示短期难有定论。
-    <a href="https://www.coindesk.com/policy/2026/11/29/prediction-market-court-moves-will-take-some-time-state-of-crypto" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 11-30</span></p>
-  </div>
-</section>
-
-<section>
-  <h2><span class="no">02</span>市场与行情</h2>
-
-  <div class="item">
-    <p><strong>比特币 11 月跌近 25%，创 2022 年 6 月以来最差月份</strong>BTC 月末收于低位附近，单月跌幅接近 25%，为 2022 年 6 月以来最差表现；同期美股科技板块反弹，比特币未能跟随。
-    <a href="https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000" target="_blank" rel="noopener">原文</a>
-    <a href="https://decrypt.co/384267/bitcoin-worst-month-since-june-2022-price-crashes" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/markets/worst-november-three-things-know-bitcoin-this-week" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / DT / CT · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>比特币一度下探 59,000 美元，亚洲股市受 AI 反弹提振</strong>BTC 盘中跌至 59,000 美元附近，同期亚洲股市因 AI 板块回暖走高，风险偏好出现分化。
-    <a href="https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>恐慌贪婪指数降至 12，市场处于"极度恐慌"</strong>Alternative.me 数据显示指数由昨日 19 进一步跌至 12，情绪指标落入极度恐慌区间。
-    <a href="https://foresightnews.pro/news/detail/118877" target="_blank" rel="noopener">原文</a>
-    <span class="src">FN · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>美国现货比特币 ETF 11 月净流出约 55 亿美元，创单月纪录</strong>11 月最后交易日前的统计显示，比特币 ETF 月度流出接近 60 亿美元量级，刷新历史最差月度纪录。
-    <a href="https://decrypt.co/384229/bitcoin-etfs-worst-month-ever-outflows-top-5-billion" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/markets/btc-etf-near-6b-outflow-november-last-session" target="_blank" rel="noopener">原文</a>
-    <span class="src">DT / CT · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Coinbase CEO 称比特币"大概率"已见底</strong>Brian Armstrong 在 BTC 迈向 2022 年以来最差月份之际表态称底部大概率已现。
-    <a href="https://decrypt.co/384242/coinbase-ceo-says-bitcoin-has-probably-bottomed-as-it-heads-for-worst-month-since-2022" target="_blank" rel="noopener">原文</a>
-    <span class="src">DT · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>期权交易者转向看跌，比特币月末承压</strong>随着 11 月收官，期权市场看跌需求上升，与股市反弹形成反差。
-    <a href="https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Strategy 被剔除 MSCI 全球指数，或拖累比特币价格</strong>MSCI 正式将 Strategy、Metaplanet 及 Yellow Cake 剔除出全球指数，被动资金流出风险受到关注。
-    <a href="https://www.coindesk.com/daybook-us/2026/11/30/strategy-s-msci-index-exit-may-weigh-on-bitcoin-s-price" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.reuters.com/business/msci-drop-strategy-global-indexes-putting-billions-passive-fund-inflows-risk-2026-11-11/" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>矿企与 AI 相关股票逆势大涨，比特币仍在 6 万美元下方</strong>加密矿业与 AI 概念股集体走强，与 BTC 弱势形成明显背离。
-    <a href="https://www.theblock.co/news/markets/2026-11-30-mining-ai-stocks-surge-bitcoin-trades-below-60000-448135" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>交易员：比特币或再次试探 65,000–67,000 美元区间</strong>有交易员给出反弹目标位判断，认为短线存在回补空间。
-    <a href="https://www.theblockbeats.info/flash/380177" target="_blank" rel="noopener">原文</a>
-    <span class="src">BB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>历史数据：比特币 12 月 8 涨 8 跌，平均回报 9.6%</strong>自 2010 年以来 12 月表现五五开，平均涨幅 9.6%。
-    <a href="https://www.odaily.news/en/newsflash/540741" target="_blank" rel="noopener">原文</a>
-    <span class="src">OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>美银"极端压力"指标触发：16 项历史信号中 15 项指向底部</strong>美银压力模型显示极端读数，历史可比情形多对应市场底部区域。
-    <a href="https://www.odaily.news/en/post/5214185" target="_blank" rel="noopener">原文</a>
-    <span class="src">OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>美股：纳指涨 1.45%，Anthropic 飙升近 16%，存储芯片股集体爆发</strong>11 月最后一个交易日美股全线收涨，谷歌涨 7.35%，纳指仍录得 2008 年以来最差 11 月表现。
-    <a href="https://www.techflowpost.com/article/35810/us-stocks-dec-1-nasdaq-up-145-anthropic-surges-16-memory-chips-rally" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.odaily.news/en/post/5214201" target="_blank" rel="noopener">原文</a>
-    <span class="src">TF / OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Arthur Hayes：若美联储未转鸽，加密资产周末或遭抛售</strong>Hayes 提示若政策信号不够宽松，周末流动性薄弱时段易出现集中抛压。
-    <a href="https://www.techflowpost.com/newsletter/147144/arthur-hayes-fed-dovish-crypto-weekend-sell-off" target="_blank" rel="noopener">原文</a>
-    <span class="src">TF · 11-30</span></p>
-  </div>
-</section>
-
-<section>
-  <h2><span class="no">03</span>公司与融资</h2>
-
-  <div class="item">
-    <p><strong>Galaxy 牵头约 1.03 亿美元买入 32 亿枚 SKY，为 stUSDS 池解围</strong>投资者以约 1.03 亿美元收购约 32 亿枚 SKY，资金用于偿还 stUSDS 最大借款头寸，Sky 联合创始人 Rune 称已偿还 6,900 万美元债务并卖出大部分持仓代币。
-    <a href="https://www.coindesk.com/business/2026/11/30/galaxy-digital-leads-usd103-million-deal-to-help-unfreeze-sky-s-stusds-lending-pool" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblock.co/news/defi/2026-11-30-galaxy-led-investors-agree-buy-103-million-sky-replenish-stusds-pool-448105" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.panewslab.com/zh/articles/01a22cd9-d741-74c4-9b6d-2d645935ea33" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / TB / PA · 12-01</span></p>
-    <p class="note">反诈观察：借贷池"创始人自借—折价卖币—外部接盘"的链条易演化为流动性挤兑，参与此类池子需重点核查最大借款方集中度。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>Trump Media 以 4.5 亿美元比特币抵押贷款回购 8.835 亿美元票据</strong>公司以比特币抵押融资清偿 8.835 亿美元债务，并计划出售未抵押 BTC 支持运营；同期 WLFI 与 TRUMP 代币走弱。
-    <a href="https://www.theblock.co/news/business/2026-11-30-trump-media-clears-883-5-million-debt-with-bitcoin-backed-loan-as-wlfi-and-trump-tokens-slide-448153" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.panewslab.com/zh/articles/01a22ef0-2db6-720f-8d3a-f87c6dd63f07" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB / PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>World Liberty 在自身占 54% 存款的池中偿还 1.12 亿美元债务</strong>CoinDesk 调查显示，WLFI 曾在一处其存款占比达 54% 的借贷池中负债约 1 亿美元，并在其他加密借贷方提现困难时完成清偿。
-    <a href="https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>WLFI 周末腰斩，Dolomite 借款与财库浮亏受审视</strong>WLFI 代币周末暴跌约五成，其财库浮亏超 13 亿美元，项目方今日卖出 18,392 枚 SOL 套现约 130 万美元用于还贷。
-    <a href="https://decrypt.co/384236/what-happened-to-wlfi-trump-backed-token-halves-in-weekend-plunge" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/news/wlfi-crash-world-liberty-lending-dolomite" target="_blank" rel="noopener">原文</a>
-    <a href="https://foresightnews.pro/article/detail/102002" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblockbeats.info/flash/380167" target="_blank" rel="noopener">原文</a>
-    <span class="src">DT / CT / FN / BB · 12-01</span></p>
-    <p class="note">反诈观察：名人背书代币在缺乏现金流支撑时回撤极快，散户应把"名人站台"视为风险提示而非信用背书。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>数据：特朗普家族加密项目投资者累计亏损超 56 亿美元，家族收入超 20 亿美元</strong>统计显示相关项目投资者整体亏损逾 56 亿美元，而特朗普家族相关方获得超 20 亿美元收入。
-    <a href="https://www.panewslab.com/zh/articles/01a22f25-ed48-76c9-8542-75a8a799ad9d" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA · 12-01</span></p>
-    <p class="note">反诈观察：收益与风险严重不对等的"名人项目"是典型的信息不对称陷阱，追高者往往成为退出流动性。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>TD Cowen：民主党或在中期选举后调查 World Liberty Financial</strong>该机构预计 WLFI 代币暴跌将引来国会调查，并与 Clarity Act 立法进程交织。
-    <a href="https://www.theblock.co/news/business/2026-11-30-td-cowen-democrats-investigate-world-liberty-financial-wlfi-clarity-act-448119" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Strategy 再买 1,195 枚 BTC（约 7,150 万美元），持仓达 852,500 枚</strong>在面临 MSCI 指数剔除之际继续增持，账面浮亏仍以十亿美元计。
-    <a href="https://www.theblock.co/news/business/2026-11-30-michael-saylor-strategy-buys-more-bitcoin-holdings-remain-underwater-447662" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/news/strategy-buy-1195-bitcoin-msci-index-removal" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.panewslab.com/zh/articles/01a22c86-696c-70d9-8b66-66038cd13f9b" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB / CT / PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Core Scientific 获 11.25 亿美元贷款扩建 AI 数据中心</strong>该笔信贷用于 AI 数据中心扩张，矿企转型算力租赁的趋势延续。
-    <a href="https://cointelegraph.com/news/core-scientific-secures-1125b-credit-ai-data-center" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Bitmine 增持 7,640 枚 ETH（约 1,250 万美元），Tom Lee 警示 AI 威胁或加速链上迁移</strong>公司延续以太坊财库策略，Tom Lee 以"加密可能被破解"的担忧作为增持理由之一。
-    <a href="https://www.theblock.co/news/business/2026-11-30-bitmine-adds-7640-eth-tom-lee-warns-ai-threats-speed-blockchain-shift-448095" target="_blank" rel="noopener">原文</a>
-    <a href="https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB / DT · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>DeFi Development 增持 4,308 枚 SOL，财库买入连续 12 周</strong>该公司 Solana 财库策略延续至第 12 周，优先股 CHAD 以面值收盘，募资足以再购入逾 280 枚 SOL。
-    <a href="https://www.theblock.co/news/markets/2026-11-30-defi-development-sol-treasury-12-weeks-chad-448106" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.odaily.news/en/newsflash/540742" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB / OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>币安上线逾 1,000 只港股及 ETF 交易，并推出港股代币化证券</strong>币安扩展股票类产品，支持 1,000 余只港股与 ETF，并推进代币化证券布局；何一称计划推出代币化 IPO 与打新服务，正待监管批准。
-    <a href="https://cointelegraph.com/news/binance-launch-1000-hong-kong-tokenized-stocks-etfs" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.techflowpost.com/newsletter/147484/binance-launches-hk-stock-trading-and-tokenized-securities" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.techflowpost.com/newsletter/147252/binance-tokenized-ipo-subscription-services-regulatory-approval" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT / TF · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Ripple 借贷方案获足够票数，XRP Ledger 将引入利息支付</strong>治理投票通过后，XRP Ledger 将支持借贷与利息支付功能。
-    <a href="https://www.coindesk.com/tech/2026/11/30/ripple-s-lending-system-wins-enough-votes-to-bring-interest-payments-to-xrp-ledger" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>XRP Ledger 代币化基金市场年增 10 倍，信贷类基金领跑</strong>代币化基金规模一年增长约 10 倍，信贷策略为主要驱动力。
-    <a href="https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>YZi Labs 两年内向机器人初创投入的资金超过加密项目</strong>由 CZ 支持的 YZi Labs 在 2025–2026 年对机器人领域的配置超过加密赛道。
-    <a href="https://www.theblock.co/news/deals/2026-11-29-cz-backed-yzi-labs-sent-more-capital-to-robotics-startups-than-crypto-firms-over-the-last-two-years-447626" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/news/yzi-labs-poured-more-capital-robotics-crypto-two-years" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB / CT · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>日元稳定币发行方 JPYC 获横滨资本约 188 万美元新融资</strong>日本稳定币赛道再获本地资本加持。
-    <a href="https://www.panewslab.com/zh/articles/01a22fbf-4d2d-7105-a705-b42342543075" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>HSBC 的 RedCoin 稳定币首月用户突破 10 万</strong>银行系稳定币上线首月用户数超 10 万，机构入场节奏加快。
-    <a href="https://www.dlnews.com/articles/markets/hsbc-redcoin-stablecoin-surpasses-100000-users-in-first-month/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Aviva 推出 5,000 万英镑代币化流动性基金</strong>该基金以代币化形式发行，对投资者结构与申赎机制带来变化。
-    <a href="https://www.dlnews.com/articles/markets/aviva-tokenized-liquidity-fund-explained/" target="_blank" rel="noopener">原文</a>
-    <span class="src">DL · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Trust Wallet 近 30 日手续费收入 385 万美元，超过 MetaMask</strong>钱包赛道收入格局出现变化，Trust Wallet 月手续费收入反超对手。
-    <a href="https://www.theblockbeats.info/flash/380179" target="_blank" rel="noopener">原文</a>
-    <span class="src">BB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Plume 生态项目 Nest 接入币安钱包 RWA 理财专区，奖励池 35 万美元 BNB</strong>Nest 的卡收款与结构化信贷产品可通过币安钱包访问。
-    <a href="https://foresightnews.pro/news/detail/118897" target="_blank" rel="noopener">原文</a>
-    <span class="src">FN · 12-01</span></p>
-  </div>
-</section>
-
-<section>
-  <h2><span class="no">04</span>安全·黑客·风险事件</h2>
-
-  <div class="item">
-    <p><strong>Cosmos Hub 验证者暂停出块以修补安全漏洞，定于 19:00 重启</strong>紧急升级补丁 v29.2.0 已分发给验证者与节点运营者，链计划于北京时间 12 月 1 日 19:00 重启。
-    <a href="https://cointelegraph.com/news/cosmos-hub-validators-halt-blockchain-to-patch-security-flaw" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.panewslab.com/zh/articles/01a22efe-939c-719d-bcab-839f59140208" target="_blank" rel="noopener">原文</a>
-    <a href="https://foresightnews.pro/news/detail/118902" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblockbeats.info/flash/380175" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT / PA / FN / BB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Mercado Bitcoin 遭 4,900 万美元黑客攻击后恢复更多交易服务</strong>交易所在被盗 4,900 万美元后分阶段恢复交易功能，用户资产处置仍在推进。
-    <a href="https://cointelegraph.com/news/mercado-bitcoin-restores-trading-services-49m-hack" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 12-01</span></p>
-    <p class="note">反诈观察：交易所被盗后常出现冒充官方"资产补偿登记"的钓鱼页面，用户应只通过官网与官方公告渠道核实。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>Buda 称黑客仅靠猜中一个密码即访问 19 万客户数据</strong>该交易所披露数据泄露事件涉及约 19 万名客户，入口为弱口令。
-    <a href="https://cointelegraph.com/news/buda-says-hacker-accessed-190k-customers-data-by-guessing-password" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 11-30</span></p>
-    <p class="note">反诈观察：数据泄露后"客服来电核实账户"是最常见的二次诈骗入口，任何索要验证码或助记词的来电都应直接挂断。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>USD1 已恢复锚定，但 Gate 用户能否按时取回代币仍待观察</strong>稳定币 USD1 回到锚定水平，事件中受影响的用户资产兑付进度成为焦点。
-    <a href="https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time" target="_blank" rel="noopener">原文</a>
-    <span class="src">CT · 12-01</span></p>
-    <p class="note">反诈观察：稳定币短暂脱锚期间，假"官方兑付通道"与场外折价收币骗局高发，务必以平台公告为准。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>韩国 NH 投资证券遭网络攻击，5,102 名员工与客户数据泄露</strong>券商侧数据泄露事件波及逾 5,000 人，金融行业供应链安全再受关注。
-    <a href="https://www.theblockbeats.info/flash/380173" target="_blank" rel="noopener">原文</a>
-    <span class="src">BB · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>2026 年 Web3 公司被黑客"打成筛子"？</strong>专题梳理年内 Web3 公司遭攻击的整体态势与典型手法。
-    <a href="https://foresightnews.pro/article/detail/101928" target="_blank" rel="noopener">原文</a>
-    <span class="src">FN · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Odaily：若黄金再跌 17%，USDT 或面临实质风险</strong>分析文章推演黄金价格与 USDT 储备结构之间的传导链条。
-    <a href="https://www.odaily.news/en/post/5214047" target="_blank" rel="noopener">原文</a>
-    <span class="src">OD · 12-01</span></p>
-    <p class="note">反诈观察：稳定币"储备叙事"一旦松动，常伴随假充值、假兑付类骗局，持有者应关注发行方审计披露而非社群传言。</p>
-  </div>
-
-  <div class="item">
-    <p><strong>Sky 创始人被指借走 7,700 万美元，是否掏空自家借贷池？</strong>调查文章追问 Sky 联合创始人大额借款与 stUSDS 池流动性紧张的关联。
-    <a href="https://www.odaily.news/zh-CN/post/5214064" target="_blank" rel="noopener">原文</a>
-    <span class="src">OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>加密财库公司在暴跌中悄然卖币</strong>Odaily 报道称，中小型加密财库公司在市场下行中低调减持持仓。
-    <a href="https://www.odaily.news/en/post/5214118" target="_blank" rel="noopener">原文</a>
-    <span class="src">OD · 12-01</span></p>
-  </div>
-</section>
-
-<section>
-  <h2><span class="no">05</span>技术与观察</h2>
-
-  <div class="item">
-    <p><strong>Anthropic 的 AI 发现攻击加密算法的新方法，但暂无"现实世界"后果</strong>研究显示新算法可对特定密码问题构成攻击路径，但当前参数下不产生实际影响。
-    <a href="https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>密码学家：Anthropic 的突破是真的，但比特币与以太坊安全</strong>多位密码学家交叉评估认为，该成果不影响 BTC/ETH 现用的签名与哈希体系；CIRG 首份评估称对现行 NIST 标准无实际威胁。
-    <a href="https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079" target="_blank" rel="noopener">原文</a>
-    <a href="https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.odaily.news/en/post/5214203" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / TB / DT / OD · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Anthropic 格密码论文全解读：比特币暂时安全，但紧迫感来临</strong>中文深度解读梳理论文的攻击面与对现有体系的边界，强调"暂时"二字。
-    <a href="https://www.panewslab.com/zh/articles/01a22f58-3025-7141-ba51-8ad0e07a0874" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.techflowpost.com/article/35811/bitcoin-safe-for-now-anthropic-lattice-cryptography-papers" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA / TF · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Vitalik：量子风险显现，需寻找替代性密码学原语并看好混淆方向</strong>Vitalik 主张提前布局替代方案；以太坊基金会研究员 Justin Drake 进一步建议转向哈希签名路线，加速淘汰椭圆曲线。
-    <a href="https://www.panewslab.com/zh/articles/01a22f6e-af65-7786-acfc-2225d8b86a53" target="_blank" rel="noopener">原文</a>
-    <a href="https://foresightnews.pro/article/detail/102037" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA / FN · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Localhost 提出比特币钱包抗量子签名方案，保留现有钱包特性</strong>研究者提出在保留钱包既有功能的前提下引入抗量子签名。
-    <a href="https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost" target="_blank" rel="noopener">原文</a>
-    <a href="https://decrypt.co/384286/bitcoin-researchers-propose-quantum-resistant-signatures" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / DT · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>LayerZero 研发基于哈希的证明器，新增第二条后量子路径</strong>该方案为跨链消息验证提供第二条抗量子技术路线。
-    <a href="https://www.theblock.co/news/ecosystems/2026-11-30-layerzero-second-post-quantum-path-447648" target="_blank" rel="noopener">原文</a>
-    <span class="src">TB · 11-30</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>顶级密码学家成立披露小组，回应 AI 加密突破传闻</strong>新成立的密码学事件审查小组（CIRG）共 21 名成员，其中 4 人与 Zcash 相关，引发社区对独立性的讨论。
-    <a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.theblock.co/news/ecosystems/2026-11-29-leading-cryptography-researchers-launch-group-for-disclosing-cryptographic-breaks-447622" target="_blank" rel="noopener">原文</a>
-    <a href="https://www.panewslab.com/zh/articles/01a22c18-f823-7546-ad96-9c64a57235a1" target="_blank" rel="noopener">原文</a>
-    <span class="src">CD / TB / PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>DeSo 创始人：AI 破解椭圆曲线并不可怕，比特币真正风险在哈希算法</strong>该观点将风险焦点从签名算法转向 PoW 哈希安全。
-    <a href="https://www.panewslab.com/zh/articles/01a22fa0-aaab-7023-b9a5-514dc0ae68be" target="_blank" rel="noopener">原文</a>
-    <span class="src">PA · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>a16z 解读：新量子算法对零知识证明安全边界的影响</strong>分析指出在现实密码系统采用的参数下，新算法仍慢于已知量子攻击。
-    <a href="https://www.techflowpost.com/article/35815/anthropic-quantum-algorithm-lattice-cryptography-a16z-zkp-security-boundaries" target="_blank" rel="noopener">原文</a>
-    <span class="src">TF · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>赵长鹏：格密码学论文对当前安全系统无实际影响</strong>CZ 引述论文称该方法使加密更难被攻破，对现实系统无实质影响。
-    <a href="https://foresightnews.pro/news/detail/118882" target="_blank" rel="noopener">原文</a>
-    <span class="src">FN · 12-01</span></p>
-  </div>
-
-  <div class="item">
-    <p><strong>Anthropic 推迟下一代模型预训练至少六周，并对自我改进设"限速"</strong>公司对自我改进型 AI 施加 14 天"限速"机制，CEO Dario Amodei 同时提出 AI 立法五原则。
-    <a href="https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai" target="_blank" rel="noopener">原文</a>
-    <a href="https://cointelegraph.com/news/anthropic-tests-14-day-speed-limit-on-ai-models
+</body>
+</html>
