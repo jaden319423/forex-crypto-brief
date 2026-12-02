@@ -56,6 +56,9 @@ jobs:
           python generate_forex.py --mode "$MODE"
           python generate_brief.py --mode "$MODE"
 
+      - name: Inject back-to-home link
+        run: python add_back_link.py
+
       - name: Rebuild index
         run: python build_index.py
 
