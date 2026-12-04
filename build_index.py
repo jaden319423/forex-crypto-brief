@@ -104,7 +104,10 @@ def build(items):
     crypto_daily = [i for i in reversed(items) if i['crypto'] and not i['weekly']]
 
     weekly_cards = ''
-    for it in weekly:
+    # 置顶区只展示各类最新一份周报（FX 1 条 + CRYPTO 1 条），历史周报在日历视图查看
+    latest_fx_weekly = next((i for i in weekly if not i['crypto']), None)
+    latest_cr_weekly = next((i for i in weekly if i['crypto']), None)
+    for it in [i for i in (latest_fx_weekly, latest_cr_weekly) if i]:
         cls = 'crypto-card' if it['crypto'] else 'fx-card'
         pill = ('<span class="pill crypto">CRYPTO</span>' if it['crypto']
                 else '<span class="pill fx">FX</span>') + ' 每周总结 <span class="pill">WEEKLY</span>'
