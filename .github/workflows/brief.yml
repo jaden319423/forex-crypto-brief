@@ -56,6 +56,15 @@ jobs:
           python generate_forex.py --mode "$MODE"
           python generate_brief.py --mode "$MODE"
 
+      - name: Gold weekly outlook (Monday only)
+        run: |
+          DOW=$(date +%u)
+          if [ "$DOW" = "1" ] || [ -n "${{ github.event.inputs.mode }}" ]; then
+            python gold_analysis.py
+          else
+            echo "not Monday and not manual run, keep existing gold_analysis.json"
+          fi
+
       - name: Inject back-to-home link
         run: python add_back_link.py
 
