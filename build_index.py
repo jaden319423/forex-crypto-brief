@@ -97,6 +97,29 @@ def status_table_html():
     return '\n'.join(rows), meta
 
 
+def gold_section_html():
+    """首页「黄金周初行情前瞻」栏目：读取 gold_analysis.json，缺失时返回空。"""
+    gp = os.path.join(BASE, 'gold_analysis.json')
+    if not os.path.exists(gp):
+        return ''
+    try:
+        d = json.load(open(gp, encoding='utf-8'))
+    except Exception:
+        return ''
+    chg = d.get('week_change_pct')
+    chg_html = ''
+    if chg is not None:
+        color = '#b3261e' if chg >= 0 else '#137333'   # 涨红跌绿（中式行情惯例）
+        arrow = '↑' if chg >= 0 else '↓'
+        chg_html = (f'<span style="color:{color};font-weight:700;">{arrow} {chg:+.2f}%</span>'
+                    f'<span style="color:var(--muted);font-size:12px;">（截至 {d.get("last_date","")} 收盘）</span>')
+    return f'''
+<div class="gold-zone">
+  <div class="zone-title" style="color:#a16207;">🥇 黄金周初行情前瞻 <span style="font-weight:400;font-size:12.5px;color:var(--muted);">（每周一更新）最新 {esc(d.get("updated",""))} · 现货金 {d.get("price","")} 美元/盎司 {chg_html}</span></div>
+  <p style="margin:6px 0 0;font-size:14.5px;line-height:1.85;">{esc(d.get("paragraph",""))}</p>
+</div>'''
+
+
 def build(items):
     daily = [i for i in reversed(items) if not i['weekly'] and not i['crypto']]
     weekly = sorted([i for i in items if i['weekly']],
@@ -176,6 +199,7 @@ def build(items):
   h1{font-size:26px;line-height:1.3;margin-bottom:8px;}
   .sub{color:var(--muted);font-size:14px;}
   .sub a{color:var(--accent);text-decoration:none;}
+  .gold-zone{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:10px;padding:14px 18px;margin-bottom:18px;}
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px;}
   .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
   .seg button{border:none;background:none;padding:7px 18px;font-size:13.5px;color:var(--muted);cursor:pointer;font-family:inherit;}
@@ -240,6 +264,8 @@ def build(items):
   <h1>FX 行业简报 与 币圈行业简报</h1>
   <div class="sub">外汇来源：<a href="https://www.financemagnates.com/forex/" target="_blank">Finance Magnates</a> · <a href="https://fxnewsgroup.com/category/forex-news/retail-forex/" target="_blank">FX News Group</a> · <a href="https://financefeeds.com/" target="_blank">FinanceFeeds</a> · <a href="https://www.iosco.org/i-scan/" target="_blank">IOSCO I-SCAN</a>（Fazzaco 经搜索通道收录）｜币圈来源：CoinDesk · The Block · Cointelegraph · Decrypt · DL News · PANews · 律动BlockBeats · Odaily · Foresight News · 深潮TechFlow · 每日 06:30 · 周五每周总结 · 自动抓取编译 · 共 __ISSUES__ 期</div>
 </header>
+
+__GOLD__
 
 <div class="toolbar">
   <div class="seg" id="seg-view">
@@ -367,6 +393,7 @@ renderCal();
                 .replace('__CRYPTO__', crypto_cards)
                 .replace('__FX_MORE__', fx_more)
                 .replace('__CRYPTO_MORE__', crypto_more)
+                .replace('__GOLD__', gold_section_html())
                 .replace('__ISSUES__', str(len(items)))
                 .replace('__ISSUES_JSON__', issues_json)
                 .replace('__STATUS_ROWS__', status_rows)
