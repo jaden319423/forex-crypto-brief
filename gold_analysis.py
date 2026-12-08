@@ -27,29 +27,32 @@ def fetch_xauusd():
     try:
         r = requests.get('https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?range=3mo&interval=1d',
                          timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
-        res = r.json()['chart']['result'][0]
-        ts = res['timestamp']
-        q = res['indicators']['quote'][0]
-        rows = []
-        for i, t in enumerate(ts):
-            c = q['close'][i]
-            if c is None:
-                continue
-            rows.append({'date': datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'),
-                         'open': q['open'][i] or c, 'high': q['high'][i] or c,
-                         'low': q['low'][i] or c, 'close': c})
-        if len(rows) >= 10:
-            print(f'数据源: Yahoo ({len(rows)} 条)')
-            return rows[-45:], 'XAU/USD'
+        res = r.json().get('chart', {}).get('result') or []
+        res = res[0] if res else None
+        if res and res.get('timestamp'):
+            ts = res['timestamp']
+            q = res['indicators']['quote'][0]
+            rows = []
+            for i, t in enumerate(ts):
+                c = q['close'][i]
+                if c is None:
+                    continue
+                rows.append({'date': datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'),
+                             'open': q['open'][i] or c, 'high': q['high'][i] or c,
+                             'low': q['low'][i] or c, 'close': c})
+            if len(rows) >= 6:
+                print(f'数据源: Yahoo ({len(rows)} 条)')
+                return rows, 'XAU/USD'
+        print('Yahoo 返回异常数据，转下一数据源')
     except Exception as e:
         print('Yahoo 失败:', str(e)[:80])
     # 2) Binance PAXG
     try:
         r = requests.get('https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1d&limit=45', timeout=30)
-        rows = [{'date': datetime.utcfromtimestamp(k[0] / 1000).strftime('%Y-%m-%d'),
+        rows = [{'date': datetime.utcfromtimestamp(int(k[0]) / 1000).strftime('%Y-%m-%d'),
                  'open': float(k[1]), 'high': float(k[2]), 'low': float(k[3]), 'close': float(k[4])}
                 for k in r.json()]
-        if len(rows) >= 10:
+        if len(rows) >= 6:
             print(f'数据源: Binance PAXG ({len(rows)} 条)')
             return rows, 'PAXG/USDT（1 token = 1 金衡盎司黄金，价格与现货 XAU 基本一致）'
     except Exception as e:
@@ -92,11 +95,14 @@ def llm_paragraph(context):
 
 def main():
     rows, source = fetch_xauusd()
-    if len(rows) < 6:
-        raise SystemExit(f'行情数据不足: {len(rows)} 行')
     last = rows[-1]
-    prev_week = rows[-6] if len(rows) >= 6 else rows[0]
-    chg = (last['close'] / prev_week['close'] - 1) * 100
+    if len(rows) >= 6:
+        prev_week = rows[-6]
+        chg = (last['close'] / prev_week['close'] - 1) * 100
+        chg_txt = f"本周（近5个交易日）涨跌 {chg:+.2f}%（上期收盘 {prev_week['close']:.2f}）。"
+    else:
+        chg = None
+        chg_txt = '（本周历史行情数据暂缺，请基于当前价位与一般市场逻辑谨慎表述，不要虚构具体涨跌幅与点位历史。）'
     window = rows[-10:]
     hi = max(r['high'] for r in window)
     lo = min(r['low'] for r in window)
@@ -105,7 +111,7 @@ def main():
 
     context = (
         f"行情数据源：{source}。最近收盘：{last['date']} 收 {last['close']:.2f}，"
-        f"本周（近5个交易日）涨跌 {chg:+.2f}%（上期收盘 {prev_week['close']:.2f}）。"
+        f"{chg_txt}"
         f"近10日区间：最高 {hi:.2f} / 最低 {lo:.2f}。"
         f"近10日收盘序列：{trend}。"
         f"今天是周{'一二三四五六日'[datetime.now(BJT).weekday()]}，请写下周初行情前瞻。"
@@ -116,7 +122,7 @@ def main():
     out = {
         'updated': datetime.now(BJT).strftime('%Y-%m-%d %H:%M'),
         'price': round(last['close'], 2),
-        'week_change_pct': round(chg, 2),
+        'week_change_pct': round(chg, 2) if chg is not None else None,
         'last_date': last['date'],
         'paragraph': para,
     }
