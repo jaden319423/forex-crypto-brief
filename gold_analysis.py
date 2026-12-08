@@ -17,47 +17,96 @@ BASE = Path(__file__).resolve().parent
 BJT = timezone(timedelta(hours=8))
 
 
+def _yahoo(sym):
+    """Yahoo chart API 单 symbol 尝试，返回 rows 或 None。"""
+    r = requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d',
+                     timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
+    res = r.json().get('chart', {}).get('result') or []
+    res = res[0] if res else None
+    if not (res and res.get('timestamp')):
+        return None
+    ts = res['timestamp']
+    q = res['indicators']['quote'][0]
+    rows = []
+    for i, t in enumerate(ts):
+        c = q['close'][i]
+        if c is None:
+            continue
+        rows.append({'date': datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'),
+                     'open': q['open'][i] or c, 'high': q['high'][i] or c,
+                     'low': q['low'][i] or c, 'close': c})
+    return rows if len(rows) >= 6 else None
+
+
+def _kraken():
+    """Kraken 公共 OHLC（PAXG/USD，美国机房友好）。"""
+    r = requests.get('https://api.kraken.com/0/public/OHLC?pair=PAXGUSD&interval=1440', timeout=30,
+                     headers={'User-Agent': 'Mozilla/5.0'})
+    result = r.json().get('result') or {}
+    if not result:
+        return None
+    data = next(iter(result.values()))
+    if isinstance(data, dict):  # result key 可能是 {'last':..}+对表
+        data = next(v for k, v in data.items() if isinstance(v, list))
+    rows = [{'date': datetime.utcfromtimestamp(int(k[0])).strftime('%Y-%m-%d'),
+             'open': float(k[1]), 'high': float(k[2]), 'low': float(k[3]), 'close': float(k[4])}
+            for k in data]
+    return rows if len(rows) >= 6 else None
+
+
+def _coingecko():
+    """Coingecko PAX-Gold OHLC（美国机房友好）。"""
+    r = requests.get('https://api.coingecko.com/api/v3/coins/pax-gold/ohlc?vs_currency=usd&days=45',
+                     timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
+    d = r.json()
+    if not isinstance(d, list) or len(d) < 6:
+        return None
+    return [{'date': datetime.utcfromtimestamp(k[0] // 1000).strftime('%Y-%m-%d'),
+             'open': k[1], 'high': k[2], 'low': k[3], 'close': k[4]} for k in d]
+
+
+def _binance():
+    r = requests.get('https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1d&limit=45', timeout=30)
+    rows = [{'date': datetime.utcfromtimestamp(int(k[0]) / 1000).strftime('%Y-%m-%d'),
+             'open': float(k[1]), 'high': float(k[2]), 'low': float(k[3]), 'close': float(k[4])}
+            for k in r.json()]
+    return rows if len(rows) >= 6 else None
+
+
+def _stooq():
+    r = requests.get('https://stooq.com/q/d/l/?s=xauusd&i=d', timeout=30,
+                     headers={'User-Agent': 'Mozilla/5.0'})
+    rows = []
+    for line in r.text.strip().splitlines()[1:]:
+        parts = line.split(',')
+        if len(parts) >= 5:
+            try:
+                rows.append({'date': parts[0], 'open': float(parts[1]), 'high': float(parts[2]),
+                             'low': float(parts[3]), 'close': float(parts[4])})
+            except ValueError:
+                pass  # challenge 页面为 HTML，静默跳过
+    return rows if len(rows) >= 6 else None
+
+
 def fetch_xauusd():
-    """XAU/USD 日线（从旧到新），多源回退：
-    1) Yahoo Finance chart API（云端可用）
-    2) Binance PAXGUSDT 日线（1 PAXG ≈ 1 金衡盎司黄金，与现货差价极小）
-    3) gold-api.com 实时现货（无历史，返回单条记录，退化模式）
-    """
-    # 1) Yahoo
-    try:
-        r = requests.get('https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?range=3mo&interval=1d',
-                         timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
-        res = r.json().get('chart', {}).get('result') or []
-        res = res[0] if res else None
-        if res and res.get('timestamp'):
-            ts = res['timestamp']
-            q = res['indicators']['quote'][0]
-            rows = []
-            for i, t in enumerate(ts):
-                c = q['close'][i]
-                if c is None:
-                    continue
-                rows.append({'date': datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'),
-                             'open': q['open'][i] or c, 'high': q['high'][i] or c,
-                             'low': q['low'][i] or c, 'close': c})
-            if len(rows) >= 6:
-                print(f'数据源: Yahoo ({len(rows)} 条)')
-                return rows, 'XAU/USD'
-        print('Yahoo 返回异常数据，转下一数据源')
-    except Exception as e:
-        print('Yahoo 失败:', str(e)[:80])
-    # 2) Binance PAXG
-    try:
-        r = requests.get('https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1d&limit=45', timeout=30)
-        rows = [{'date': datetime.utcfromtimestamp(int(k[0]) / 1000).strftime('%Y-%m-%d'),
-                 'open': float(k[1]), 'high': float(k[2]), 'low': float(k[3]), 'close': float(k[4])}
-                for k in r.json()]
-        if len(rows) >= 6:
-            print(f'数据源: Binance PAXG ({len(rows)} 条)')
-            return rows, 'PAXG/USDT（1 token = 1 金衡盎司黄金，价格与现货 XAU 基本一致）'
-    except Exception as e:
-        print('Binance 失败:', str(e)[:80])
-    # 3) gold-api 现货（无历史，退化模式）
+    """XAU/USD 日线（从旧到新），多源回退，云端与本地各有可用通道。"""
+    attempts = [
+        ('Yahoo XAUUSD=X', lambda: _yahoo('XAUUSD=X'), 'XAU/USD'),
+        ('Yahoo GC=F(期货)', lambda: _yahoo('GC=F'), 'COMEX 黄金期货 GC（美元/盎司）'),
+        ('Kraken PAXG', _kraken, 'PAXG/USD（1 token = 1 金衡盎司黄金，价格与现货 XAU 基本一致）'),
+        ('Coingecko PAXG', _coingecko, 'PAXG（1 token = 1 金衡盎司黄金，价格与现货 XAU 基本一致）'),
+        ('Binance PAXG', _binance, 'PAXG/USDT（1 token = 1 金衡盎司黄金，价格与现货 XAU 基本一致）'),
+        ('Stooq XAUUSD', _stooq, 'XAU/USD'),
+    ]
+    for name, fn, label in attempts:
+        try:
+            rows = fn()
+            if rows:
+                print(f'数据源: {name} ({len(rows)} 条)')
+                return rows, label
+        except Exception as e:
+            print(f'{name} 失败: {str(e)[:80]}')
+    # 最终退化：gold-api 实时现货（无历史）
     try:
         r = requests.get('https://api.gold-api.com/price/XAU', timeout=30)
         p = r.json()['price']
