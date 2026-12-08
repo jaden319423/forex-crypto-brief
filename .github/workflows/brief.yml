@@ -57,6 +57,10 @@ jobs:
           python generate_brief.py --mode "$MODE"
 
       - name: Gold weekly outlook (Monday Beijing only)
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
           DOW=$(TZ=Asia/Shanghai date +%u)
           if [ "$DOW" = "1" ] || [ -n "${{ github.event.inputs.mode }}" ]; then
