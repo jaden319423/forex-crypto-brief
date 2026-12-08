@@ -115,7 +115,7 @@ def gold_section_html():
                     f'<span style="color:var(--muted);font-size:12px;">（截至 {d.get("last_date","")} 收盘）</span>')
     return f'''
 <div class="gold-zone">
-  <div class="zone-title" style="color:#a16207;">🥇 黄金周初行情前瞻 <span style="font-weight:400;font-size:12.5px;color:var(--muted);">（每周一更新）最新 {esc(d.get("updated",""))} · 现货金 {d.get("price","")} 美元/盎司 {chg_html}</span></div>
+  <div class="zone-title" style="color:#a16207;">🥇 黄金周初行情前瞻 <span style="font-weight:400;font-size:12.5px;color:var(--muted);">（每周一更新）最新 {esc(d.get("updated",""))} · 金价 {d.get("price","")} 美元/盎司 {chg_html}</span></div>
   <p style="margin:6px 0 0;font-size:14.5px;line-height:1.85;">{esc(d.get("paragraph",""))}</p>
 </div>'''
 
