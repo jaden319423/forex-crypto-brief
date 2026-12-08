@@ -95,7 +95,7 @@ def call_llm(user_prompt: str, cfg: dict) -> str:
         json={"model": cfg["model"],
               "messages": [{"role": "system", "content": SYS_PROMPT},
                            {"role": "user", "content": user_prompt}],
-              "temperature": 0.3, "max_tokens": 12000},
+              "temperature": 0.3, "max_tokens": 16000},
         timeout=300)
     resp.raise_for_status()
     content = resp.json()["choices"][0]["message"]["content"]
@@ -112,6 +112,8 @@ def validate(html: str, date_str: str) -> str:
     n_links = html.count('href="http')
     if n_links < 15:
         problems.append(f"only {n_links} links")
+    if "</html>" not in html or html.rstrip().endswith(("</", "<", "</p")):
+        problems.append("html truncated (missing closing tags)")
     if problems:
         raise ValueError("; ".join(problems))
     return html
